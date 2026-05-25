@@ -5,7 +5,8 @@ export type Command =
   | "MoveBackward"
   | "TurnLeft"
   | "TurnRight"
-  | "Quit";
+  | "Quit"
+  | "Unknown";
 
 export type Rover = {
   readonly x: number;
