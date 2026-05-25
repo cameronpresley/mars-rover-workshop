@@ -1,6 +1,5 @@
-import { Dirent } from "node:fs";
-import { moveBackward, moveForward } from "./commands.js";
-import type { Rover } from "./model.js";
+import { moveBackward, moveForward, turnLeft } from "./commands.js";
+import type { Rover, Direction } from "./model.js";
 
 describe("commands", () => {
   describe("moveForward", () => {
@@ -70,5 +69,23 @@ describe("commands", () => {
       const expectedRover: Rover = { x: 1, y: 0, direction: "West" };
       expect(actual).toMatchObject(expectedRover);
     });
+  });
+  describe("turnLeft", () => {
+    it.each([
+      ["North", "West"],
+      ["West", "South"],
+      ["South", "East"],
+      ["East", "North"],
+    ] as [Direction, Direction][])(
+      "and facing %s, then rover faces %s",
+      (start: Direction, expected: Direction) => {
+        const rover: Rover = { x: 0, y: 0, direction: start };
+
+        const actual = turnLeft(rover);
+
+        const expectedRover: Rover = { x: 0, y: 0, direction: expected };
+        expect(actual).toMatchObject(expectedRover);
+      },
+    );
   });
 });
