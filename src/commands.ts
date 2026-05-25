@@ -38,3 +38,16 @@ export function turnLeft(r: Rover): Rover {
       return { ...r, direction: "South" };
   }
 }
+
+export function turnRight(r: Rover): Rover {
+  switch (r.direction) {
+    case "North":
+      return { ...r, direction: "East" };
+    case "South":
+      return { ...r, direction: "West" };
+    case "East":
+      return { ...r, direction: "South" };
+    case "West":
+      return { ...r, direction: "North" };
+  }
+}
