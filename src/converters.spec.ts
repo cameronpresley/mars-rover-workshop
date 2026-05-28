@@ -1,4 +1,4 @@
-import { stringToCommand } from "./converters.js";
+import { commandToAction, stringToCommand } from "./converters.js";
 import type { Command } from "./model.js";
 
 describe("converters", () => {
@@ -33,6 +33,23 @@ describe("converters", () => {
         const result = stringToCommand(input);
 
         expect(result).toBe(expected);
+      },
+    );
+  });
+  describe("commandToAction", () => {
+    it.each([
+      ["MoveForward", "moveForward"],
+      ["MoveBackward", "moveBackward"],
+      ["TurnLeft", "turnLeft"],
+      ["TurnRight", "turnRight"],
+      ["Quit", "doNothing"],
+      ["Unknown", "doNothing"],
+    ] as [Command, string][])(
+      "and command is %s, then %s is returned",
+      (c: Command, expectedName: string) => {
+        const result = commandToAction(c);
+        
+        expect(result.name).toBe(expectedName);
       },
     );
   });

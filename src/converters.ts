@@ -1,4 +1,5 @@
-import type { Command } from "./model.js";
+import { doNothing, moveBackward, moveForward, turnLeft, turnRight } from "./commands.js";
+import type { Command, Rover } from "./model.js";
 
 export function stringToCommand(s: string): Command {
   switch (s?.toLowerCase().trim()) {
@@ -14,5 +15,23 @@ export function stringToCommand(s: string): Command {
       return "Quit";
     default:
       return "Unknown";
+  }
+}
+
+export type Action = (r: Rover) => Rover;
+export function commandToAction(c: Command): Action {
+  switch (c) {
+    case "MoveForward":
+      return moveForward;
+    case "MoveBackward":
+      return moveBackward;
+    case "TurnLeft":
+      return turnLeft;
+    case "TurnRight":
+      return turnRight;
+    case "Quit":
+      return doNothing;
+    case "Unknown":
+      return doNothing;
   }
 }

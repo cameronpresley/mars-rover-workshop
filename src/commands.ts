@@ -51,3 +51,7 @@ export function turnRight(r: Rover): Rover {
       return { ...r, direction: "North" };
   }
 }
+
+export function doNothing(r: Rover): Rover {
+  return r;
+}
