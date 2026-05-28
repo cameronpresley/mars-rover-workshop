@@ -1,4 +1,10 @@
-import { doNothing, moveBackward, moveForward, turnLeft, turnRight } from "./commands.js";
+import {
+  doNothing,
+  moveBackward,
+  moveForward,
+  turnLeft,
+  turnRight,
+} from "./commands.js";
 import type { Command, Rover } from "./model.js";
 
 export function stringToCommand(s: string): Command {
@@ -34,4 +40,8 @@ export function commandToAction(c: Command): Action {
     case "Unknown":
       return doNothing;
   }
+}
+
+export function roverToString(r: Rover): string {
+  return `Rover is at (${r.x}, ${r.y}) facing ${r.direction}`;
 }

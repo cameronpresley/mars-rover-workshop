@@ -1,12 +1,29 @@
-//import input from "@inquirer/input";
-import type { Rover } from "./model.js";
+import input from "@inquirer/input";
+import type { Command, Rover } from "./model.js";
+import {
+  commandToAction,
+  roverToString,
+  stringToCommand,
+} from "./converters.js";
 
 async function main() {
-  // const name = await input({ message: "What's your name?" });
-  // console.log(`Hello ${name}!`);
-  const r: Rover = { x: 0, y: 0, direction: "North" };
+  const prompt = [
+    "Move (F)orward",
+    "Move (B)ackward",
+    "Turn (L)eft",
+    "Turn (R)ight",
+    "(Q)uit",
+  ].join(", ");
 
-  console.log(r);
+  let r: Rover = { x: 0, y: 0, direction: "North" };
+  let c: Command = "Unknown";
+  while (c !== "Quit") {
+    console.log(roverToString(r));
+    const choice = await input({ message: prompt });
+    c = stringToCommand(choice);
+    const action = commandToAction(c);
+    r = action(r);
+  }
 }
 
 main();
